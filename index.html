@@ -99,7 +99,6 @@
       font-size: 0.92rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s ease;
     }
 
     .tab-btn.active,
@@ -120,12 +119,6 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       overflow: hidden;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .recipe-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(36, 33, 30, 0.06);
     }
 
     .card-trigger {
@@ -137,38 +130,49 @@
       cursor: pointer;
       color: inherit;
       font: inherit;
+      display: block;
+      -webkit-tap-highlight-color: rgba(107, 76, 53, 0.12);
     }
 
     .thumb {
-      height: 132px;
-      background: linear-gradient(135deg, #efe6dc 0%, #e3d3c2 100%);
+      height: 146px;
+      background: linear-gradient(135deg, #f3ebe1 0%, #e7d7c6 100%);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 18px;
+      padding: 14px 18px;
       border-bottom: 1px solid var(--border);
+      gap: 10px;
     }
 
     .thumb-badge {
       background-color: var(--surface);
       color: var(--accent);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       padding: 5px 11px;
       border-radius: 999px;
+      align-self: flex-start;
     }
 
-    .thumb-icon {
-      font-size: 2.2rem;
+    .recipe-svg {
+      width: 112px;
+      height: 112px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 4px 8px rgba(36, 33, 30, 0.12));
     }
 
     .card-head {
-      padding: 16px 18px 18px;
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
     }
 
     .card-head h3 {
-      margin: 0 0 6px;
-      font-size: 1.12rem;
+      margin: 0 0 4px;
+      font-size: 1.1rem;
     }
 
     .open-hint {
@@ -177,15 +181,21 @@
       font-weight: 600;
     }
 
+    .arrow {
+      font-size: 1rem;
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
     .recipe-details {
       display: none;
-      padding: 0 18px 18px;
+      padding: 4px 18px 18px;
       border-top: 1px dashed var(--border);
-      margin-top: 2px;
     }
 
     .recipe-card.open .recipe-details {
-      display: block;
+      display: block !important;
     }
 
     .recipe-details p {
@@ -243,22 +253,36 @@
     </section>
 
     <div class="tabs" role="tablist" aria-label="Tarif Kategorileri">
-      <button class="tab-btn active" data-filter="all" type="button">Tümü</button>
-      <button class="tab-btn" data-filter="kendi" type="button">Kendi Tariflerim</button>
-      <button class="tab-btn" data-filter="ilham" type="button">İlham Tarifler</button>
-      <button class="tab-btn" data-filter="pratik" type="button">Menemen &amp; Pratik</button>
+      <button class="tab-btn active" onclick="filterRecipes('all', this)" type="button">Tümü</button>
+      <button class="tab-btn" onclick="filterRecipes('kendi', this)" type="button">Kendi Tariflerim</button>
+      <button class="tab-btn" onclick="filterRecipes('ilham', this)" type="button">İlham Tarifler</button>
+      <button class="tab-btn" onclick="filterRecipes('pratik', this)" type="button">Menemen &amp; Pratik</button>
     </div>
 
     <div class="grid" id="recipeGrid">
+      <!-- 1. Brownie Tadında Yulaf -->
       <article class="recipe-card" data-category="kendi">
-        <button class="card-trigger" type="button">
+        <button class="card-trigger" onclick="toggleRecipe(this)" type="button">
           <div class="thumb">
             <span class="thumb-badge">Kendi Tarifim · Sıcak</span>
-            <span class="thumb-icon">🍫</span>
+            <svg class="recipe-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <ellipse cx="60" cy="74" rx="42" ry="22" fill="#4a2c1d"/>
+              <path d="M18 74C18 92 36 102 60 102C84 102 102 92 102 74H18Z" fill="#6b4c35"/>
+              <ellipse cx="60" cy="73" rx="34" ry="15" fill="#3b2014"/>
+              <ellipse cx="44" cy="72" rx="9" ry="5" fill="#f5d78e"/>
+              <ellipse cx="58" cy="70" rx="9" ry="5" fill="#f5d78e"/>
+              <ellipse cx="72" cy="73" rx="8" ry="4.5" fill="#fff4e4"/>
+              <path d="M40 44C36 37 42 30 39 23" stroke="#9e8772" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M60 42C56 35 62 28 59 21" stroke="#9e8772" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M80 44C76 37 82 30 79 23" stroke="#9e8772" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
           </div>
           <div class="card-head">
-            <h3>Brownie Tadında Yulaf</h3>
-            <span class="open-hint">Tarifi aç / kapat</span>
+            <div>
+              <h3>Brownie Tadında Yulaf</h3>
+              <span class="open-hint">Tarifi aç / kapat</span>
+            </div>
+            <span class="arrow">⌄</span>
           </div>
         </button>
         <div class="recipe-details">
@@ -282,15 +306,27 @@
         </div>
       </article>
 
+      <!-- 2. Orman Meyveli Katmanlı Kavanoz -->
       <article class="recipe-card" data-category="kendi">
-        <button class="card-trigger" type="button">
+        <button class="card-trigger" onclick="toggleRecipe(this)" type="button">
           <div class="thumb">
             <span class="thumb-badge">Kendi Tarifim · Kavanoz</span>
-            <span class="thumb-icon">🫐</span>
+            <svg class="recipe-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="34" y="28" width="52" height="72" rx="12" fill="#fffaf3" stroke="#8d6e58" stroke-width="2.5"/>
+              <rect x="31" y="20" width="58" height="10" rx="4" fill="#6b4c35"/>
+              <path d="M36 66H84V88C84 94 79 98 73 98H47C41 98 36 94 36 88V66Z" fill="#e6d3b8"/>
+              <path d="M36 44C46 40 54 48 64 44C72 41 78 45 84 44V66H36V44Z" fill="#9b4d76"/>
+              <circle cx="48" cy="48" r="5" fill="#4c2c69"/>
+              <circle cx="66" cy="46" r="5" fill="#6b2d5c"/>
+              <circle cx="76" cy="51" r="4" fill="#c93b5b"/>
+            </svg>
           </div>
           <div class="card-head">
-            <h3>Orman Meyveli Katmanlı Kavanoz</h3>
-            <span class="open-hint">Tarifi aç / kapat</span>
+            <div>
+              <h3>Orman Meyveli Katmanlı Kavanoz</h3>
+              <span class="open-hint">Tarifi aç / kapat</span>
+            </div>
+            <span class="arrow">⌄</span>
           </div>
         </button>
         <div class="recipe-details">
@@ -311,15 +347,26 @@
         </div>
       </article>
 
+      <!-- 3. Kaynar Sulu Muzlu Yulaf -->
       <article class="recipe-card" data-category="kendi">
-        <button class="card-trigger" type="button">
+        <button class="card-trigger" onclick="toggleRecipe(this)" type="button">
           <div class="thumb">
             <span class="thumb-badge">Kendi Tarifim · Kaynar Su</span>
-            <span class="thumb-icon">🍌</span>
+            <svg class="recipe-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <ellipse cx="56" cy="76" rx="38" ry="20" fill="#d9c3a5"/>
+              <path d="M18 76C18 92 34 101 56 101C78 101 94 92 94 76H18Z" fill="#b89772"/>
+              <ellipse cx="56" cy="75" rx="31" ry="13" fill="#ebd7b7"/>
+              <path d="M74 42C90 45 98 62 92 78C86 67 78 58 68 54L74 42Z" fill="#f3c63f" stroke="#c89b1e" stroke-width="2"/>
+              <ellipse cx="43" cy="74" rx="7" ry="4" fill="#f7d560"/>
+              <ellipse cx="56" cy="72" rx="7" ry="4" fill="#f7d560"/>
+            </svg>
           </div>
           <div class="card-head">
-            <h3>Kaynar Sulu Muzlu Yulaf</h3>
-            <span class="open-hint">Tarifi aç / kapat</span>
+            <div>
+              <h3>Kaynar Sulu Muzlu Yulaf</h3>
+              <span class="open-hint">Tarifi aç / kapat</span>
+            </div>
+            <span class="arrow">⌄</span>
           </div>
         </button>
         <div class="recipe-details">
@@ -341,15 +388,28 @@
         </div>
       </article>
 
+      <!-- 4. Orman Meyveli & Muzlu Yulaf -->
       <article class="recipe-card" data-category="kendi">
-        <button class="card-trigger" type="button">
+        <button class="card-trigger" onclick="toggleRecipe(this)" type="button">
           <div class="thumb">
             <span class="thumb-badge">Kendi Tarifim · Meyveli</span>
-            <span class="thumb-icon">🍓</span>
+            <svg class="recipe-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <ellipse cx="60" cy="76" rx="40" ry="20" fill="#e6d5be"/>
+              <path d="M20 76C20 92 37 101 60 101C83 101 100 92 100 76H20Z" fill="#c7ab88"/>
+              <ellipse cx="60" cy="75" rx="33" ry="13" fill="#f5e8d6"/>
+              <circle cx="45" cy="72" r="7" fill="#d9385a"/>
+              <circle cx="62" cy="70" r="7" fill="#b82948"/>
+              <circle cx="76" cy="73" r="6" fill="#5a2d6e"/>
+              <path d="M43 65L45 62L47 65" stroke="#3d7a37" stroke-width="2" stroke-linecap="round"/>
+              <path d="M60 63L62 60L64 63" stroke="#3d7a37" stroke-width="2" stroke-linecap="round"/>
+            </svg>
           </div>
           <div class="card-head">
-            <h3>Orman Meyveli &amp; Muzlu Yulaf</h3>
-            <span class="open-hint">Tarifi aç / kapat</span>
+            <div>
+              <h3>Orman Meyveli &amp; Muzlu Yulaf</h3>
+              <span class="open-hint">Tarifi aç / kapat</span>
+            </div>
+            <span class="arrow">⌄</span>
           </div>
         </button>
         <div class="recipe-details">
@@ -371,15 +431,26 @@
         </div>
       </article>
 
+      <!-- 5. Limonlu Cheesecake Tadında Yulaf Lapası -->
       <article class="recipe-card" data-category="ilham">
-        <button class="card-trigger" type="button">
+        <button class="card-trigger" onclick="toggleRecipe(this)" type="button">
           <div class="thumb">
             <span class="thumb-badge">İlham Tarif · Limonlu</span>
-            <span class="thumb-icon">🍋</span>
+            <svg class="recipe-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <ellipse cx="56" cy="76" rx="38" ry="20" fill="#f3ecd8"/>
+              <path d="M18 76C18 92 34 101 56 101C78 101 94 92 94 76H18Z" fill="#d9cbb0"/>
+              <ellipse cx="56" cy="75" rx="31" ry="13" fill="#fffdf7"/>
+              <ellipse cx="84" cy="54" rx="16" ry="11" transform="rotate(-18 84 54)" fill="#f4d03f" stroke="#d4ac0d" stroke-width="2"/>
+              <circle cx="48" cy="73" r="4" fill="#f1c40f"/>
+              <circle cx="62" cy="76" r="3.5" fill="#f1c40f"/>
+            </svg>
           </div>
           <div class="card-head">
-            <h3>Limonlu Cheesecake Tadında Yulaf Lapası</h3>
-            <span class="open-hint">Tarifi aç / kapat</span>
+            <div>
+              <h3>Limonlu Cheesecake Tadında Yulaf Lapası</h3>
+              <span class="open-hint">Tarifi aç / kapat</span>
+            </div>
+            <span class="arrow">⌄</span>
           </div>
         </button>
         <div class="recipe-details">
@@ -398,15 +469,25 @@
         </div>
       </article>
 
+      <!-- 6. Kakaolu & Muzlu Kavanoz -->
       <article class="recipe-card" data-category="ilham">
-        <button class="card-trigger" type="button">
+        <button class="card-trigger" onclick="toggleRecipe(this)" type="button">
           <div class="thumb">
             <span class="thumb-badge">İlham Tarif · Kavanoz</span>
-            <span class="thumb-icon">🍯</span>
+            <svg class="recipe-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="34" y="28" width="52" height="72" rx="12" fill="#fffaf3" stroke="#8d6e58" stroke-width="2.5"/>
+              <rect x="31" y="20" width="58" height="10" rx="4" fill="#6b4c35"/>
+              <path d="M36 72H84V88C84 94 79 98 73 98H47C41 98 36 94 36 88V72Z" fill="#f2e6d5"/>
+              <rect x="36" y="58" width="48" height="14" fill="#f5d78e"/>
+              <path d="M36 42H84V58H36V42Z" fill="#5c3622"/>
+            </svg>
           </div>
           <div class="card-head">
-            <h3>Kakaolu &amp; Muzlu Kavanoz</h3>
-            <span class="open-hint">Tarifi aç / kapat</span>
+            <div>
+              <h3>Kakaolu &amp; Muzlu Kavanoz</h3>
+              <span class="open-hint">Tarifi aç / kapat</span>
+            </div>
+            <span class="arrow">⌄</span>
           </div>
         </button>
         <div class="recipe-details">
@@ -426,15 +507,25 @@
         </div>
       </article>
 
+      <!-- 7. Fıstık Ezmeli & Muzlu Kavanoz -->
       <article class="recipe-card" data-category="ilham">
-        <button class="card-trigger" type="button">
+        <button class="card-trigger" onclick="toggleRecipe(this)" type="button">
           <div class="thumb">
             <span class="thumb-badge">İlham Tarif · Taşımalık</span>
-            <span class="thumb-icon">🥜</span>
+            <svg class="recipe-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="34" y="28" width="52" height="72" rx="12" fill="#fffaf3" stroke="#8d6e58" stroke-width="2.5"/>
+              <rect x="31" y="20" width="58" height="10" rx="4" fill="#6b4c35"/>
+              <path d="M36 70H84V88C84 94 79 98 73 98H47C41 98 36 94 36 88V70Z" fill="#6e4730"/>
+              <rect x="36" y="54" width="48" height="16" fill="#c68642"/>
+              <path d="M36 42H84V54H36V42Z" fill="#fff8ee"/>
+            </svg>
           </div>
           <div class="card-head">
-            <h3>Fıstık Ezmeli &amp; Muzlu Kavanoz</h3>
-            <span class="open-hint">Tarifi aç / kapat</span>
+            <div>
+              <h3>Fıstık Ezmeli &amp; Muzlu Kavanoz</h3>
+              <span class="open-hint">Tarifi aç / kapat</span>
+            </div>
+            <span class="arrow">⌄</span>
           </div>
         </button>
         <div class="recipe-details">
@@ -453,15 +544,27 @@
         </div>
       </article>
 
+      <!-- 8. Yulaf Menemen -->
       <article class="recipe-card" data-category="pratik">
-        <button class="card-trigger" type="button">
+        <button class="card-trigger" onclick="toggleRecipe(this)" type="button">
           <div class="thumb">
             <span class="thumb-badge">Tuzlu · Tavada</span>
-            <span class="thumb-icon">🍅</span>
+            <svg class="recipe-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="54" cy="64" r="32" fill="#3a3532"/>
+              <circle cx="54" cy="64" r="26" fill="#d94e36"/>
+              <circle cx="45" cy="58" r="6" fill="#e86a48"/>
+              <circle cx="62" cy="60" r="6" fill="#e86a48"/>
+              <circle cx="52" cy="72" r="5" fill="#f7dc6f"/>
+              <circle cx="63" cy="70" r="4" fill="#529e4c"/>
+              <path d="M84 64H108" stroke="#6b4c35" stroke-width="6" stroke-linecap="round"/>
+            </svg>
           </div>
           <div class="card-head">
-            <h3>Yulaf Menemen</h3>
-            <span class="open-hint">Tarifi aç / kapat</span>
+            <div>
+              <h3>Yulaf Menemen</h3>
+              <span class="open-hint">Tarifi aç / kapat</span>
+            </div>
+            <span class="arrow">⌄</span>
           </div>
         </button>
         <div class="recipe-details">
@@ -482,15 +585,26 @@
         </div>
       </article>
 
+      <!-- 9. 10 Dakikalık Yoğurtlu Yulaf -->
       <article class="recipe-card" data-category="pratik">
-        <button class="card-trigger" type="button">
+        <button class="card-trigger" onclick="toggleRecipe(this)" type="button">
           <div class="thumb">
             <span class="thumb-badge">10 Dakika · Pratik</span>
-            <span class="thumb-icon">🥣</span>
+            <svg class="recipe-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <ellipse cx="60" cy="76" rx="40" ry="20" fill="#efe4d4"/>
+              <path d="M20 76C20 92 37 101 60 101C83 101 100 92 100 76H20Z" fill="#d3be9f"/>
+              <ellipse cx="60" cy="75" rx="33" ry="13" fill="#ffffff"/>
+              <circle cx="48" cy="73" r="5" fill="#d9385a"/>
+              <circle cx="64" cy="72" r="5" fill="#5a2d6e"/>
+              <circle cx="75" cy="75" r="4" fill="#e67e22"/>
+            </svg>
           </div>
           <div class="card-head">
-            <h3>10 Dakikalık Yoğurtlu Yulaf</h3>
-            <span class="open-hint">Tarifi aç / kapat</span>
+            <div>
+              <h3>10 Dakikalık Yoğurtlu Yulaf</h3>
+              <span class="open-hint">Tarifi aç / kapat</span>
+            </div>
+            <span class="arrow">⌄</span>
           </div>
         </button>
         <div class="recipe-details">
@@ -518,29 +632,34 @@
   </footer>
 
   <script>
-    const triggers = document.querySelectorAll(".card-trigger");
-    triggers.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const card = btn.closest(".recipe-card");
-        card.classList.toggle("open");
-      });
-    });
+    function toggleRecipe(btn) {
+      var card = btn.closest(".recipe-card");
+      card.classList.toggle("open");
+      var arrow = btn.querySelector(".arrow");
+      if (arrow) {
+        arrow.textContent = card.classList.contains("open") ? "⌃" : "⌄";
+      }
+    }
 
-    const tabButtons = document.querySelectorAll(".tab-btn");
-    const cards = document.querySelectorAll(".recipe-card");
+    function filterRecipes(category, tabEl) {
+      var tabs = document.querySelectorAll(".tab-btn");
+      for (var i = 0; i < tabs.length; i++) {
+        tabs[i].classList.remove("active");
+      }
+      if (tabEl) {
+        tabEl.classList.add("active");
+      }
 
-    tabButtons.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        tabButtons.forEach((t) => t.classList.remove("active"));
-        tab.classList.add("active");
-
-        const filter = tab.dataset.filter;
-        cards.forEach((card) => {
-          const matches = filter === "all" || card.dataset.category === filter;
-          card.classList.toggle("hidden", !matches);
-        });
-      });
-    });
+      var cards = document.querySelectorAll(".recipe-card");
+      for (var j = 0; j < cards.length; j++) {
+        var matches = category === "all" || cards[j].getAttribute("data-category") === category;
+        if (matches) {
+          cards[j].classList.remove("hidden");
+        } else {
+          cards[j].classList.add("hidden");
+        }
+      }
+    }
   </script>
 </body>
 </html>
