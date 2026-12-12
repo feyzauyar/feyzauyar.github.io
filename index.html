@@ -111,7 +111,7 @@
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 18px;
+      gap: 20px;
     }
 
     .recipe-card {
@@ -119,6 +119,7 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       overflow: hidden;
+      box-shadow: 0 4px 14px rgba(36, 33, 30, 0.04);
     }
 
     .card-trigger {
@@ -134,32 +135,31 @@
       -webkit-tap-highlight-color: rgba(107, 76, 53, 0.12);
     }
 
-    .thumb {
-      height: 146px;
-      background: linear-gradient(135deg, #f3ebe1 0%, #e7d7c6 100%);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--border);
-      gap: 10px;
+    .thumb-wrap {
+      position: relative;
+      height: 175px;
+      background-color: #efe6dc;
+      overflow: hidden;
+    }
+
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .thumb-badge {
-      background-color: var(--surface);
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background-color: rgba(255, 255, 255, 0.94);
       color: var(--accent);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       padding: 5px 11px;
       border-radius: 999px;
-      align-self: flex-start;
-    }
-
-    .recipe-svg {
-      width: 112px;
-      height: 112px;
-      flex-shrink: 0;
-      filter: drop-shadow(0 4px 8px rgba(36, 33, 30, 0.12));
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     }
 
     .card-head {
@@ -263,19 +263,9 @@
       <!-- 1. Brownie Tadında Yulaf -->
       <article class="recipe-card" data-category="kendi">
         <button class="card-trigger" onclick="toggleRecipe(this)" type="button">
-          <div class="thumb">
+          <div class="thumb-wrap">
+            <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80" alt="Brownie Tadında Yulaf" loading="lazy" />
             <span class="thumb-badge">Kendi Tarifim · Sıcak</span>
-            <svg class="recipe-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <ellipse cx="60" cy="74" rx="42" ry="22" fill="#4a2c1d"/>
-              <path d="M18 74C18 92 36 102 60 102C84 102 102 92 102 74H18Z" fill="#6b4c35"/>
-              <ellipse cx="60" cy="73" rx="34" ry="15" fill="#3b2014"/>
-              <ellipse cx="44" cy="72" rx="9" ry="5" fill="#f5d78e"/>
-              <ellipse cx="58" cy="70" rx="9" ry="5" fill="#f5d78e"/>
-              <ellipse cx="72" cy="73" rx="8" ry="4.5" fill="#fff4e4"/>
-              <path d="M40 44C36 37 42 30 39 23" stroke="#9e8772" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M60 42C56 35 62 28 59 21" stroke="#9e8772" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M80 44C76 37 82 30 79 23" stroke="#9e8772" stroke-width="2.5" stroke-linecap="round"/>
-            </svg>
           </div>
           <div class="card-head">
             <div>
@@ -309,17 +299,9 @@
       <!-- 2. Orman Meyveli Katmanlı Kavanoz -->
       <article class="recipe-card" data-category="kendi">
         <button class="card-trigger" onclick="toggleRecipe(this)" type="button">
-          <div class="thumb">
+          <div class="thumb-wrap">
+            <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=800&q=80" alt="Orman Meyveli Katmanlı Kavanoz" loading="lazy" />
             <span class="thumb-badge">Kendi Tarifim · Kavanoz</span>
-            <svg class="recipe-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <rect x="34" y="28" width="52" height="72" rx="12" fill="#fffaf3" stroke="#8d6e58" stroke-width="2.5"/>
-              <rect x="31" y="20" width="58" height="10" rx="4" fill="#6b4c35"/>
-              <path d="M36 66H84V88C84 94 79 98 73 98H47C41 98 36 94 36 88V66Z" fill="#e6d3b8"/>
-              <path d="M36 44C46 40 54 48 64 44C72 41 78 45 84 44V66H36V44Z" fill="#9b4d76"/>
-              <circle cx="48" cy="48" r="5" fill="#4c2c69"/>
-              <circle cx="66" cy="46" r="5" fill="#6b2d5c"/>
-              <circle cx="76" cy="51" r="4" fill="#c93b5b"/>
-            </svg>
           </div>
           <div class="card-head">
             <div>
@@ -350,16 +332,9 @@
       <!-- 3. Kaynar Sulu Muzlu Yulaf -->
       <article class="recipe-card" data-category="kendi">
         <button class="card-trigger" onclick="toggleRecipe(this)" type="button">
-          <div class="thumb">
+          <div class="thumb-wrap">
+            <img src="https://images.unsplash.com/photo-1517673400267-0251440c45dc?auto=format&fit=crop&w=800&q=80" alt="Kaynar Sulu Muzlu Yulaf" loading="lazy" />
             <span class="thumb-badge">Kendi Tarifim · Kaynar Su</span>
-            <svg class="recipe-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <ellipse cx="56" cy="76" rx="38" ry="20" fill="#d9c3a5"/>
-              <path d="M18 76C18 92 34 101 56 101C78 101 94 92 94 76H18Z" fill="#b89772"/>
-              <ellipse cx="56" cy="75" rx="31" ry="13" fill="#ebd7b7"/>
-              <path d="M74 42C90 45 98 62 92 78C86 67 78 58 68 54L74 42Z" fill="#f3c63f" stroke="#c89b1e" stroke-width="2"/>
-              <ellipse cx="43" cy="74" rx="7" ry="4" fill="#f7d560"/>
-              <ellipse cx="56" cy="72" rx="7" ry="4" fill="#f7d560"/>
-            </svg>
           </div>
           <div class="card-head">
             <div>
@@ -391,18 +366,9 @@
       <!-- 4. Orman Meyveli & Muzlu Yulaf -->
       <article class="recipe-card" data-category="kendi">
         <button class="card-trigger" onclick="toggleRecipe(this)" type="button">
-          <div class="thumb">
+          <div class="thumb-wrap">
+            <img src="https://images.unsplash.com/photo-1464454709131-ffd692591ee5?auto=format&fit=crop&w=800&q=80" alt="Orman Meyveli ve Muzlu Yulaf" loading="lazy" />
             <span class="thumb-badge">Kendi Tarifim · Meyveli</span>
-            <svg class="recipe-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <ellipse cx="60" cy="76" rx="40" ry="20" fill="#e6d5be"/>
-              <path d="M20 76C20 92 37 101 60 101C83 101 100 92 100 76H20Z" fill="#c7ab88"/>
-              <ellipse cx="60" cy="75" rx="33" ry="13" fill="#f5e8d6"/>
-              <circle cx="45" cy="72" r="7" fill="#d9385a"/>
-              <circle cx="62" cy="70" r="7" fill="#b82948"/>
-              <circle cx="76" cy="73" r="6" fill="#5a2d6e"/>
-              <path d="M43 65L45 62L47 65" stroke="#3d7a37" stroke-width="2" stroke-linecap="round"/>
-              <path d="M60 63L62 60L64 63" stroke="#3d7a37" stroke-width="2" stroke-linecap="round"/>
-            </svg>
           </div>
           <div class="card-head">
             <div>
@@ -434,16 +400,9 @@
       <!-- 5. Limonlu Cheesecake Tadında Yulaf Lapası -->
       <article class="recipe-card" data-category="ilham">
         <button class="card-trigger" onclick="toggleRecipe(this)" type="button">
-          <div class="thumb">
+          <div class="thumb-wrap">
+            <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=80" alt="Limonlu Cheesecake Tadında Yulaf Lapası" loading="lazy" />
             <span class="thumb-badge">İlham Tarif · Limonlu</span>
-            <svg class="recipe-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <ellipse cx="56" cy="76" rx="38" ry="20" fill="#f3ecd8"/>
-              <path d="M18 76C18 92 34 101 56 101C78 101 94 92 94 76H18Z" fill="#d9cbb0"/>
-              <ellipse cx="56" cy="75" rx="31" ry="13" fill="#fffdf7"/>
-              <ellipse cx="84" cy="54" rx="16" ry="11" transform="rotate(-18 84 54)" fill="#f4d03f" stroke="#d4ac0d" stroke-width="2"/>
-              <circle cx="48" cy="73" r="4" fill="#f1c40f"/>
-              <circle cx="62" cy="76" r="3.5" fill="#f1c40f"/>
-            </svg>
           </div>
           <div class="card-head">
             <div>
@@ -472,15 +431,9 @@
       <!-- 6. Kakaolu & Muzlu Kavanoz -->
       <article class="recipe-card" data-category="ilham">
         <button class="card-trigger" onclick="toggleRecipe(this)" type="button">
-          <div class="thumb">
+          <div class="thumb-wrap">
+            <img src="https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?auto=format&fit=crop&w=800&q=80" alt="Kakaolu ve Muzlu Kavanoz" loading="lazy" />
             <span class="thumb-badge">İlham Tarif · Kavanoz</span>
-            <svg class="recipe-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <rect x="34" y="28" width="52" height="72" rx="12" fill="#fffaf3" stroke="#8d6e58" stroke-width="2.5"/>
-              <rect x="31" y="20" width="58" height="10" rx="4" fill="#6b4c35"/>
-              <path d="M36 72H84V88C84 94 79 98 73 98H47C41 98 36 94 36 88V72Z" fill="#f2e6d5"/>
-              <rect x="36" y="58" width="48" height="14" fill="#f5d78e"/>
-              <path d="M36 42H84V58H36V42Z" fill="#5c3622"/>
-            </svg>
           </div>
           <div class="card-head">
             <div>
@@ -510,15 +463,9 @@
       <!-- 7. Fıstık Ezmeli & Muzlu Kavanoz -->
       <article class="recipe-card" data-category="ilham">
         <button class="card-trigger" onclick="toggleRecipe(this)" type="button">
-          <div class="thumb">
+          <div class="thumb-wrap">
+            <img src="https://images.unsplash.com/photo-1511690656952-34342bb7c2f2?auto=format&fit=crop&w=800&q=80" alt="Fıstık Ezmeli ve Muzlu Kavanoz" loading="lazy" />
             <span class="thumb-badge">İlham Tarif · Taşımalık</span>
-            <svg class="recipe-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <rect x="34" y="28" width="52" height="72" rx="12" fill="#fffaf3" stroke="#8d6e58" stroke-width="2.5"/>
-              <rect x="31" y="20" width="58" height="10" rx="4" fill="#6b4c35"/>
-              <path d="M36 70H84V88C84 94 79 98 73 98H47C41 98 36 94 36 88V70Z" fill="#6e4730"/>
-              <rect x="36" y="54" width="48" height="16" fill="#c68642"/>
-              <path d="M36 42H84V54H36V42Z" fill="#fff8ee"/>
-            </svg>
           </div>
           <div class="card-head">
             <div>
@@ -547,17 +494,9 @@
       <!-- 8. Yulaf Menemen -->
       <article class="recipe-card" data-category="pratik">
         <button class="card-trigger" onclick="toggleRecipe(this)" type="button">
-          <div class="thumb">
+          <div class="thumb-wrap">
+            <img src="https://images.unsplash.com/photo-1572441713132-51c75654db73?auto=format&fit=crop&w=800&q=80" alt="Yulaf Menemen" loading="lazy" />
             <span class="thumb-badge">Tuzlu · Tavada</span>
-            <svg class="recipe-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <circle cx="54" cy="64" r="32" fill="#3a3532"/>
-              <circle cx="54" cy="64" r="26" fill="#d94e36"/>
-              <circle cx="45" cy="58" r="6" fill="#e86a48"/>
-              <circle cx="62" cy="60" r="6" fill="#e86a48"/>
-              <circle cx="52" cy="72" r="5" fill="#f7dc6f"/>
-              <circle cx="63" cy="70" r="4" fill="#529e4c"/>
-              <path d="M84 64H108" stroke="#6b4c35" stroke-width="6" stroke-linecap="round"/>
-            </svg>
           </div>
           <div class="card-head">
             <div>
@@ -588,16 +527,9 @@
       <!-- 9. 10 Dakikalık Yoğurtlu Yulaf -->
       <article class="recipe-card" data-category="pratik">
         <button class="card-trigger" onclick="toggleRecipe(this)" type="button">
-          <div class="thumb">
+          <div class="thumb-wrap">
+            <img src="https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?auto=format&fit=crop&w=800&q=80" alt="10 Dakikalık Yoğurtlu Yulaf" loading="lazy" />
             <span class="thumb-badge">10 Dakika · Pratik</span>
-            <svg class="recipe-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <ellipse cx="60" cy="76" rx="40" ry="20" fill="#efe4d4"/>
-              <path d="M20 76C20 92 37 101 60 101C83 101 100 92 100 76H20Z" fill="#d3be9f"/>
-              <ellipse cx="60" cy="75" rx="33" ry="13" fill="#ffffff"/>
-              <circle cx="48" cy="73" r="5" fill="#d9385a"/>
-              <circle cx="64" cy="72" r="5" fill="#5a2d6e"/>
-              <circle cx="75" cy="75" r="4" fill="#e67e22"/>
-            </svg>
           </div>
           <div class="card-head">
             <div>
