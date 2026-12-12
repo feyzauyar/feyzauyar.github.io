@@ -3,19 +3,404 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>İnternet Programlama</title>
+  <title>Yulaf &amp; Granola Defteri</title>
   <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --text: #24211e;
+      --muted: #665f57;
+      --accent: #6b4c35;
+      --accent-soft: #efe6dc;
+      --border: #e6ddd2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: Arial, sans-serif;
-      max-width: 800px;
-      margin: 40px auto;
-      padding: 0 16px;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
       line-height: 1.6;
+    }
+
+    header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav-wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 16px 56px;
+    }
+
+    .hero {
+      background-color: var(--accent-soft);
+      border-radius: 16px;
+      padding: 28px 24px;
+      margin-bottom: 36px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.85rem;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 680px;
+    }
+
+    section {
+      margin-bottom: 40px;
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 1.35rem;
+      color: var(--text);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .tag {
+      display: inline-block;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.12rem;
+    }
+
+    .card p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .subtitle {
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--accent);
+      margin: 10px 0 6px;
+    }
+
+    ul, ol {
+      margin: 0 0 10px;
+      padding-left: 18px;
+      font-size: 0.91rem;
+    }
+
+    li {
+      margin-bottom: 5px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding: 24px 16px 36px;
+      border-top: 1px solid var(--border);
     }
   </style>
 </head>
 <body>
-  <h1>Merhaba!</h1>
-  <p>İnternet Programlama dersi için hazırladığım web sitesinin ilk sürümü yayında.</p>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="#">Yulaf &amp; Granola Defteri</a>
+      <nav>
+        <a href="#kendi-tariflerim">Tariflerim</a>
+        <a href="#ilham-tarifler">İlham Tarifler</a>
+        <a href="#tuzlu-ve-pratik">Menemen &amp; Pratik</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Kendi Yulaf ve Granola Tariflerim</h1>
+      <p>
+        İnternet programlama dersi için hazırladığım, kendi notlarımdan ve beğendiğim
+        tariflerden oluşan kişisel tarif defteri.
+      </p>
+    </section>
+
+    <section id="kendi-tariflerim">
+      <h2>Kendi Tariflerim</h2>
+      <div class="grid">
+        <article class="card">
+          <div>
+            <span class="tag">Ocakta · Muzlu &amp; Kakaolu</span>
+            <h3>Brownie Tadında Yulaf</h3>
+            <p>Kıvamını soğurken alan, muz püresi ve bal ile tatlılaşan sıcak yulaf tarifi.</p>
+            <div class="subtitle">Malzemeler</div>
+            <ul>
+              <li>3,5–4 yemek kaşığı yulaf</li>
+              <li>1 tatlı kaşığı kakao</li>
+              <li>1,5 su bardağı süt</li>
+              <li>1 muz (yarısı dilimlik, yarısı ezmeli)</li>
+              <li>Bal</li>
+              <li>İsteğe bağlı beyaz çikolata</li>
+            </ul>
+            <div class="subtitle">Hazırlanışı</div>
+            <ol>
+              <li>Yulaf, kakao ve sütü ocakta 4–5 dakika pişir; çok katılaşmasın, soğurken kıvam alır.</li>
+              <li>Muzun yarısını dilimle, diğer yarısını çatalla ez.</li>
+              <li>Ezilmiş muz ve balı pişen yulafa ekleyip karıştır.</li>
+              <li>Üzerini dilim muz ve isteğe bağlı beyaz çikolata ile süsle.</li>
+            </ol>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="tag">Geceden · Kavanoz</span>
+            <h3>Orman Meyveli Katmanlı Kavanoz</h3>
+            <p>Geceden hazırlanabilen, yulaf ve chia tabanının üzerine karıştırılmadan eklenen orman meyveli soslu kavanoz.</p>
+            <div class="subtitle">Malzemeler</div>
+            <ul>
+              <li>3,5–4 yemek kaşığı yulaf</li>
+              <li>1 tatlı kaşığı chia tohumu</li>
+              <li>Üstünü biraz geçecek kadar süt</li>
+              <li>Sos için: 2–3 yemek kaşığı süzme yoğurt, orman meyveleri, 1 tatlı kaşığı bal</li>
+            </ul>
+            <div class="subtitle">Hazırlanışı</div>
+            <ol>
+              <li>Yulaf, chia tohumu ve sütü karıştırıp kavanoza al.</li>
+              <li>Süzme yoğurt, orman meyveleri ve balı eleyip rondodan geçir.</li>
+              <li>Sosunu yulafın üzerine ekle ancak karıştırmadan buzdolabında dinlendir.</li>
+            </ol>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="tag">Kaynar Su · Muzlu</span>
+            <h3>Kaynar Sulu Muzlu Yulaf</h3>
+            <p>Kaynar suyla demlenen yulafın muz püresi, bal ve fıstık ezmesi ya da şekersiz çikolata ile buluştuğu pratik kase.</p>
+            <div class="subtitle">Malzemeler</div>
+            <ul>
+              <li>3,5–4 yemek kaşığı yulaf</li>
+              <li>Üstünü biraz geçecek kadar kaynar su</li>
+              <li>1 muz (yarısı püre, yarısı dilim)</li>
+              <li>1 tatlı kaşığı bal</li>
+              <li>Şekersiz çikolata veya şekersiz yer fıstığı ezmesi</li>
+            </ul>
+            <div class="subtitle">Hazırlanışı</div>
+            <ol>
+              <li>Yulafın üzerine üstünü biraz geçecek kadar kaynar su ekleyip ağzını kapat ve 5–6 dakika beklet.</li>
+              <li>Muzun yarısını püre yap, kalan yarısını dilimle.</li>
+              <li>Bekleyen yulafa muz püresi ve balı ekleyip karıştır; dilim muz ve şekersiz çikolata/fıstık ezmesiyle süsle.</li>
+            </ol>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="tag">Kaynar Su · Meyveli</span>
+            <h3>Orman Meyveli &amp; Muzlu Yulaf</h3>
+            <p>Kaynar suyla hazırlanan muzlu tabanın orman meyveleriyle tamamlanan versiyonu.</p>
+            <div class="subtitle">Malzemeler</div>
+            <ul>
+              <li>3,5–4 yemek kaşığı yulaf</li>
+              <li>Üstünü biraz geçecek kadar kaynar su</li>
+              <li>Yarım muz (iç kısım için)</li>
+              <li>1 tatlı kaşığı bal</li>
+              <li>Orman meyveleri (üst kısım için)</li>
+            </ul>
+            <div class="subtitle">Hazırlanışı</div>
+            <ol>
+              <li>Yulafı üstünü biraz geçecek kadar kaynar suyla kapatıp 5–6 dakika dinlendir.</li>
+              <li>İçine yarım muz ve balı ekleyip karıştır.</li>
+              <li>En üste orman meyvelerini ekleyerek servis et.</li>
+            </ol>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="ilham-tarifler">
+      <h2>Beğendiğim İlham Tarifler</h2>
+      <div class="grid">
+        <article class="card">
+          <div>
+            <span class="tag">Sıcak Kase · Limonlu</span>
+            <h3>Limonlu Cheesecake Tadında Yulaf Lapası</h3>
+            <p>Limon kabuğu ve suyuyla ferahlayan, yoğurt ve beyaz çikolatalı üst katmanlı tarif.</p>
+            <div class="subtitle">Malzemeler</div>
+            <ul>
+              <li>Lapası için: 2 yk yulaf, 1 yk chia tohumu, yarım küçük muz, 1 su bardağı süt, 1 yk limon suyu, göz kararı limon kabuğu rendesi</li>
+              <li>Üzeri için: 1 yk yoğurt (veya labne), eritilmiş beyaz çikolata (veya bal)</li>
+            </ul>
+            <div class="subtitle">Hazırlanışı</div>
+            <ol>
+              <li>Yulaf, chia, süt ve ezilmiş muzu tencerede pişirip soğumaya bırak.</li>
+              <li>Ilımaya/soğumaya başlayınca limon suyu ve limon kabuğu rendesini ekle.</li>
+              <li>Yoğurt ve eritilmiş beyaz çikolatayı karıştırıp üzerine yay ve dilediğin gibi süsle.</li>
+            </ol>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="tag">Kavanoz · Kakaolu</span>
+            <h3>Kakaolu &amp; Muzlu Kavanoz (Yulafnolia İlhamlı)</h3>
+            <p>Yoğurt ve yulaf tabanının ara katta muz ve üstte çikolatalı sosla birleştiği kavanoz tarifi.</p>
+            <div class="subtitle">Malzemeler</div>
+            <ul>
+              <li>Alt kısım: 3 yk yoğurt (veya süt), 3–4 yk yulaf, isteğe bağlı protein tozu/bal/ezilmiş muz, biraz kakao</li>
+              <li>Ara kısım: Yarım muz</li>
+              <li>Üst kısım: Çikolata (bitter veya şeker ilavesiz sütlü) ve az süt/krema</li>
+            </ul>
+            <div class="subtitle">Hazırlanışı</div>
+            <ol>
+              <li>Alt kısım malzemelerini karıştırıp kavanoza yerleştir.</li>
+              <li>Ara katmana yarım muz ekle.</li>
+              <li>Süt/krema ile eritilmiş çikolatayı üste döküp gece buzdolabında beklet.</li>
+            </ol>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="tag">Taşımalık Kavanoz</span>
+            <h3>Fıstık Ezmeli &amp; Muzlu Kavanoz (Snackers Bowl İlhamlı)</h3>
+            <p>Kakaolu yulaf tabanının ortasında fıstık ezmesi ve yoğurt dokunuşu bulunan taşınabilir kase.</p>
+            <div class="subtitle">Malzemeler</div>
+            <ul>
+              <li>Taban: 1 küçük muz, 3 yk yulaf, 3 yk yoğurt, yarım çay bardağı süt, 1 tatlı kaşığı kakao</li>
+              <li>Orta kısım: 2 yk yoğurt, 1 tatlı kaşığı fıstık ezmesi</li>
+            </ul>
+            <div class="subtitle">Hazırlanışı</div>
+            <ol>
+              <li>Taban malzemelerini karıştırıp kavanoza al.</li>
+              <li>Orta kısma yoğurt ve fıstık ezmesini ekleyip katmanla.</li>
+              <li>Çantaya koyup pratik şekilde tüket.</li>
+            </ol>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="tuzlu-ve-pratik">
+      <h2>Menemen &amp; Hızlı Tarifler</h2>
+      <div class="grid">
+        <article class="card">
+          <div>
+            <span class="tag">Tuzlu · Tavada</span>
+            <h3>Yulaf Menemen</h3>
+            <p>Domates, biber, salça ve kaşar uyumuyla hazırlanan; yumurtasız olarak kurgulanan tuzlu yulaf menemen tarifi.</p>
+            <div class="subtitle">Malzemeler</div>
+            <ul>
+              <li>3–4 yemek kaşığı yulaf</li>
+              <li>Domates ve biber</li>
+              <li>Salça ve rendelenmiş kaşar peyniri</li>
+              <li>Yumurta tercih edilmediği için tarife dahil edilmedi (isteğe bağlı eklenebilir)</li>
+            </ul>
+            <div class="subtitle">Hazırlanışı</div>
+            <ol>
+              <li>Doğranmış biberleri ve domatesi tavada biraz yağla sotele, salçayı ekleyip kavur.</li>
+              <li>Yulafı ve az miktarda su/sıcak su ekleyerek yulaf yumuşayana kadar pişir.</li>
+              <li>Ocaktan almadan önce kaşar peynirini ekleyip erimesini sağla.</li>
+            </ol>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="tag">10 Dakika · Pişirmesiz</span>
+            <h3>10 Dakikalık Yoğurtlu Yulaf</h3>
+            <p>Geceden bekletme veya pişirme gerektirmeyen, 10 dakikada buzdolabında kıvam alan hızlı kase.</p>
+            <div class="subtitle">Malzemeler</div>
+            <ul>
+              <li>Yulaf</li>
+              <li>2–3 yemek kaşığı yoğurt</li>
+              <li>Katılığını ayarlamak için çok az süt</li>
+              <li>Üzeri için dilediğin meyveler</li>
+            </ul>
+            <div class="subtitle">Hazırlanışı</div>
+            <ol>
+              <li>Yulafın üzerine 2–3 kaşık yoğurt koy ve kıvam alması için çok az süt gezdir.</li>
+              <li>Üzerini kapatıp 10 dakika buzdolabında beklet.</li>
+              <li>Dilediğin meyvelerle süsleyip servis et.</li>
+            </ol>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    İnternet Programlama dersi için hazırlanmıştır.
+  </footer>
 </body>
 </html>
