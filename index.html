@@ -10,10 +10,10 @@
       --surface: #fffdf9;
       --text: #2a211b;
       --muted: #6e5f54;
-      --accent: #5e7463;       /* Adaçayı yeşili */
+      --accent: #5e7463;
       --accent-dark: #445749;
-      --kakao: #5c3d2e;        /* Sıcak kakao */
-      --soft: #ebe2d3;         /* Yulaf beji */
+      --kakao: #5c3d2e;
+      --soft: #f9f5ee;
       --border: #e0d4c3;
     }
 
@@ -30,7 +30,7 @@
     }
 
     header {
-      background-color: rgba(255, 253, 249, 0.92);
+      background-color: rgba(255, 253, 249, 0.94);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       padding: 14px 16px;
@@ -54,7 +54,6 @@
       font-size: 1.2rem;
       color: var(--kakao);
       text-decoration: none;
-      letter-spacing: -0.02em;
     }
 
     .brand span {
@@ -76,7 +75,7 @@
       background: linear-gradient(135deg, #efe6d8 0%, #e5ebdf 100%);
       border: 1px solid var(--border);
       border-radius: 22px;
-      padding: 32px 28px;
+      padding: 30px 26px;
       margin-bottom: 24px;
     }
 
@@ -85,29 +84,19 @@
       font-size: 2rem;
       color: var(--kakao);
       line-height: 1.2;
-      letter-spacing: -0.02em;
     }
 
     .hero p {
       margin: 0;
       color: var(--muted);
-      max-width: 660px;
-      font-size: 1rem;
-    }
-
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 24px;
+      max-width: 680px;
     }
 
     .tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      margin-bottom: 24px;
     }
 
     .tab-btn {
@@ -135,7 +124,7 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
       gap: 20px;
     }
 
@@ -167,15 +156,21 @@
 
     .thumb-wrap {
       position: relative;
-      height: 190px;
+      height: 225px;
       background-color: var(--soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
       overflow: hidden;
+      border-bottom: 1px solid #efe7da;
     }
 
     .thumb-wrap img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      border-radius: 12px;
       display: block;
     }
 
@@ -183,17 +178,17 @@
       position: absolute;
       top: 12px;
       left: 12px;
-      background-color: rgba(255, 253, 249, 0.94);
+      background-color: rgba(255, 253, 249, 0.96);
       color: var(--kakao);
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 700;
-      padding: 5px 11px;
+      padding: 5px 10px;
       border-radius: 999px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
     }
 
     .card-head {
-      padding: 16px 18px;
+      padding: 15px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -202,7 +197,7 @@
 
     .card-head h3 {
       margin: 0 0 4px;
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       color: var(--kakao);
     }
 
@@ -217,7 +212,6 @@
       color: var(--accent);
       font-weight: 700;
       flex-shrink: 0;
-      transition: transform 0.2s ease;
     }
 
     .recipe-details {
@@ -239,7 +233,7 @@
 
     .subtitle {
       font-weight: 700;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       color: var(--kakao);
       margin: 12px 0 6px;
       text-transform: uppercase;
@@ -257,13 +251,12 @@
     }
 
     .tip {
-      margin-top: 12px;
+      margin-top: 10px;
       padding: 10px 12px;
       background-color: #eef2ec;
       border-left: 3px solid var(--accent);
       border-radius: 8px;
-      font-size: 0.85rem;
-      color: var(--text);
+      font-size: 0.84rem;
     }
 
     .hidden {
@@ -284,7 +277,7 @@
   <header>
     <div class="nav-wrap">
       <a class="brand" href="#">Yulaf <span>&amp;</span> Granola Defteri</a>
-      <span class="header-note">Kartlara dokunarak malzeme ve yapılışı açabilirsin</span>
+      <span class="header-note">15 tarif · Kartlara dokunarak detayları açabilirsin</span>
     </div>
   </header>
 
@@ -292,171 +285,218 @@
     <section class="hero">
       <h1>Yulaf &amp; Granola Tariflerim</h1>
       <p>
-        Sıcak kaseler, geceden hazır overnight kavanozlar, chia pudingleri ve rafine şekersiz
-        pratik tatlılar tek yerde. Kategori seçip kartlara dokunarak detayları inceleyebilirsin.
+        Kendi tariflerim, overnight &amp; chia kavanozları, rafine şekersiz tatlılar ve pratik
+        kahvaltılar tek defterde.
       </p>
     </section>
 
-    <div class="controls">
-      <div class="tabs" role="tablist" aria-label="Tarif Kategorileri">
-        <button class="tab-btn active" onclick="filterRecipes('all', this)" type="button">Tümü</button>
-        <button class="tab-btn" onclick="filterRecipes('kendi', this)" type="button">Kendi Tariflerim</button>
-        <button class="tab-btn" onclick="filterRecipes('overnight', this)" type="button">Overnight &amp; Chia</button>
-        <button class="tab-btn" onclick="filterRecipes('tatli', this)" type="button">Tatlı &amp; Toplar</button>
-        <button class="tab-btn" onclick="filterRecipes('pratik', this)" type="button">Pratik &amp; Tuzlu</button>
-      </div>
+    <div class="tabs" role="tablist" aria-label="Tarif Kategorileri">
+      <button class="tab-btn active" onclick="filterRecipes('all', this)" type="button">Tümü</button>
+      <button class="tab-btn" onclick="filterRecipes('kendi', this)" type="button">Kendi Tariflerim</button>
+      <button class="tab-btn" onclick="filterRecipes('overnight', this)" type="button">Overnight &amp; Chia</button>
+      <button class="tab-btn" onclick="filterRecipes('tatli', this)" type="button">Tatlı &amp; Toplar</button>
+      <button class="tab-btn" onclick="filterRecipes('pratik', this)" type="button">Pratik &amp; Tuzlu</button>
     </div>
 
     <div class="grid" id="recipeGrid">
-      <!-- 1. Brownie Tadında Yulaf -->
+      <!-- 1 -->
       <article class="recipe-card" data-category="kendi">
         <button class="card-trigger" onclick="toggleRecipe(this)" type="button">
           <div class="thumb-wrap">
-            <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80" alt="Brownie Tadında Yulaf" loading="lazy" />
+            <img src="images/kakaolu-kavanoz.png" alt="Brownie Tadında Yulaf" loading="lazy" />
             <span class="thumb-badge">Kendi Tarifim · Sıcak</span>
           </div>
           <div class="card-head">
-            <div>
-              <h3>Brownie Tadında Yulaf</h3>
-              <span class="open-hint">Tarifi aç / kapat</span>
-            </div>
+            <div><h3>Brownie Tadında Yulaf</h3><span class="open-hint">Tarifi aç / kapat</span></div>
             <span class="arrow">⌄</span>
           </div>
         </button>
         <div class="recipe-details">
-          <p>Kıvamını soğurken alan, muz püresi ve bal ile tatlılaşan sıcak kakaolu yulaf.</p>
+          <p>Soğurken kıvam alan, muz püresi ve bal ile tatlılaşan sıcak kakaolu yulaf.</p>
           <div class="subtitle">Malzemeler</div>
           <ul>
             <li>3,5–4 yemek kaşığı yulaf</li>
             <li>1 tatlı kaşığı kakao</li>
             <li>1,5 su bardağı süt</li>
             <li>1 muz (yarısı dilimlik, yarısı ezmeli)</li>
-            <li>Bal</li>
-            <li>İsteğe bağlı beyaz çikolata</li>
+            <li>Bal ve isteğe bağlı beyaz çikolata</li>
           </ul>
           <div class="subtitle">Hazırlanışı</div>
           <ol>
-            <li>Yulaf, kakao ve sütü ocakta 4–5 dakika pişir; çok katılaşmasın, soğurken kıvam alır.</li>
-            <li>Muzun yarısını dilimle, diğer yarısını çatalla ez.</li>
-            <li>Ezilmiş muz ve balı pişen yulafa ekleyip karıştır.</li>
-            <li>Üzerini dilim muz ve isteğe bağlı beyaz çikolata ile süsle.</li>
+            <li>Yulaf, kakao ve sütü ocakta 4–5 dakika pişir.</li>
+            <li>Ezilmiş muz ve balı ekleyip karıştır.</li>
+            <li>Dilim muz ve isteğe bağlı beyaz çikolata ile süsle.</li>
           </ol>
         </div>
       </article>
 
-      <!-- 2. Orman Meyveli Katmanlı Kavanoz -->
+      <!-- 2 -->
       <article class="recipe-card" data-category="kendi">
         <button class="card-trigger" onclick="toggleRecipe(this)" type="button">
           <div class="thumb-wrap">
-            <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=800&q=80" alt="Orman Meyveli Katmanlı Kavanoz" loading="lazy" />
+            <img src="images/cilekli-yulaf.png" alt="Orman Meyveli Katmanlı Kavanoz" loading="lazy" />
             <span class="thumb-badge">Kendi Tarifim · Kavanoz</span>
           </div>
           <div class="card-head">
-            <div>
-              <h3>Orman Meyveli Katmanlı Kavanoz</h3>
-              <span class="open-hint">Tarifi aç / kapat</span>
-            </div>
+            <div><h3>Orman Meyveli Katmanlı Kavanoz</h3><span class="open-hint">Tarifi aç / kapat</span></div>
             <span class="arrow">⌄</span>
           </div>
         </button>
         <div class="recipe-details">
-          <p>Geceden hazırlanabilen, yulaf ve chia tabanının üzerine orman meyveli soslu kavanoz.</p>
+          <p>Yulaf ve chia tabanının üzerine karıştırılmadan eklenen orman meyveli soslu kavanoz.</p>
           <div class="subtitle">Malzemeler</div>
           <ul>
-            <li>3,5–4 yemek kaşığı yulaf</li>
-            <li>1 tatlı kaşığı chia tohumu</li>
-            <li>Üstünü biraz geçecek kadar süt</li>
-            <li>Sos için: 2–3 yemek kaşığı süzme yoğurt, orman meyveleri, 1 tatlı kaşığı bal</li>
+            <li>3,5–4 yemek kaşığı yulaf, 1 tatlı kaşığı chia, süt</li>
+            <li>Sos: 2–3 yk süzme yoğurt, orman meyveleri, 1 tk bal</li>
           </ul>
           <div class="subtitle">Hazırlanışı</div>
           <ol>
-            <li>Yulaf, chia tohumu ve sütü karıştırıp kavanoza al.</li>
-            <li>Süzme yoğurt, orman meyveleri ve balı rondodan geçir.</li>
-            <li>Sosu yulafın üzerine ekleyip karıştırmadan buzdolabında dinlendir.</li>
+            <li>Yulaf, chia ve sütü kavanoza al.</li>
+            <li>Meyveli yoğurt sosunu rondodan geçirip üzerine ekle ve dinlendir.</li>
           </ol>
         </div>
       </article>
 
-      <!-- 3. Kaynar Sulu Muzlu Yulaf -->
+      <!-- 3 -->
       <article class="recipe-card" data-category="kendi">
         <button class="card-trigger" onclick="toggleRecipe(this)" type="button">
           <div class="thumb-wrap">
-            <img src="https://images.unsplash.com/photo-1517673400267-0251440c45dc?auto=format&fit=crop&w=800&q=80" alt="Kaynar Sulu Muzlu Yulaf" loading="lazy" />
+            <img src="images/fistik-muzlu.png" alt="Kaynar Sulu Muzlu Yulaf" loading="lazy" />
             <span class="thumb-badge">Kendi Tarifim · Kaynar Su</span>
           </div>
           <div class="card-head">
-            <div>
-              <h3>Kaynar Sulu Muzlu Yulaf</h3>
-              <span class="open-hint">Tarifi aç / kapat</span>
-            </div>
+            <div><h3>Kaynar Sulu Muzlu Yulaf</h3><span class="open-hint">Tarifi aç / kapat</span></div>
             <span class="arrow">⌄</span>
           </div>
         </button>
         <div class="recipe-details">
-          <p>Kaynar suyla demlenen yulafın muz püresi, bal ve fıstık ezmesi ile buluştuğu pratik kase.</p>
+          <p>Kaynar suyla demlenen yulafın muz püresi, bal ve fıstık ezmesiyle buluştuğu kase.</p>
           <div class="subtitle">Malzemeler</div>
           <ul>
-            <li>3,5–4 yemek kaşığı yulaf</li>
-            <li>Üstünü biraz geçecek kadar kaynar su</li>
-            <li>1 muz (yarısı püre, yarısı dilim)</li>
-            <li>1 tatlı kaşığı bal</li>
-            <li>Şekersiz çikolata veya yer fıstığı ezmesi</li>
+            <li>3,5–4 yk yulaf, üstünü geçecek kadar kaynar su</li>
+            <li>1 muz, 1 tk bal, şekersiz çikolata veya fıstık ezmesi</li>
           </ul>
           <div class="subtitle">Hazırlanışı</div>
           <ol>
-            <li>Yulafa kaynar su ekleyip ağzını kapat ve 5–6 dakika beklet.</li>
-            <li>Muzun yarısını püre yap, kalanını dilimle.</li>
-            <li>Püre ve balı karıştırıp üzerini süsle.</li>
+            <li>Yulafı kaynar suyla kapatıp 5–6 dakika beklet.</li>
+            <li>Muz püresi ve balı karıştırıp üzerini süsle.</li>
           </ol>
         </div>
       </article>
 
-      <!-- 4. Elmalı Tarçınlı Yulaf Lapası -->
+      <!-- 4 -->
       <article class="recipe-card" data-category="kendi">
         <button class="card-trigger" onclick="toggleRecipe(this)" type="button">
           <div class="thumb-wrap">
-            <img src="https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?auto=format&fit=crop&w=800&q=80" alt="Elmalı Tarçınlı Yulaf Lapası" loading="lazy" />
-            <span class="thumb-badge">Sıcak Kase · Diyet Dostu</span>
+            <img src="images/yaban-mersinli.png" alt="Orman Meyveli ve Muzlu Yulaf" loading="lazy" />
+            <span class="thumb-badge">Kendi Tarifim · Meyveli</span>
           </div>
           <div class="card-head">
-            <div>
-              <h3>Elmalı Tarçınlı Yulaf Lapası</h3>
-              <span class="open-hint">Tarifi aç / kapat</span>
-            </div>
+            <div><h3>Orman Meyveli &amp; Muzlu Yulaf</h3><span class="open-hint">Tarifi aç / kapat</span></div>
             <span class="arrow">⌄</span>
           </div>
         </button>
         <div class="recipe-details">
-          <p>Elma, tarçın ve cevizle hazırlanan sıcak ve doyurucu kahvaltı kasesi.</p>
+          <p>Kaynar suyla hazırlanan muzlu tabanın orman meyveleriyle tamamlanan versiyonu.</p>
           <div class="subtitle">Malzemeler</div>
           <ul>
-            <li>4 yemek kaşığı yulaf ezmesi</li>
-            <li>1 su bardağı süt</li>
-            <li>1/2 elma (rendelenmiş veya küp)</li>
-            <li>1/2 çay kaşığı tarçın</li>
-            <li>1 tatlı kaşığı ceviz (veya badem)</li>
+            <li>3,5–4 yk yulaf, kaynar su, yarım muz, 1 tk bal, orman meyveleri</li>
           </ul>
           <div class="subtitle">Hazırlanışı</div>
           <ol>
-            <li>Yulaf ve sütü tencerede 5–7 dakika pişir.</li>
-            <li>Elmayı ekleyip birkaç dakika daha karıştır.</li>
-            <li>Üzerine tarçın ve ceviz serpip servis et.</li>
+            <li>Yulafı 5–6 dakika demle, muz ve balı ekle.</li>
+            <li>En üste orman meyvelerini koyarak servis et.</li>
           </ol>
         </div>
       </article>
 
-      <!-- 5. Fit Meyveli Kup Tatlı -->
+      <!-- 5 -->
       <article class="recipe-card" data-category="overnight">
         <button class="card-trigger" onclick="toggleRecipe(this)" type="button">
           <div class="thumb-wrap">
-            <img src="https://images.unsplash.com/photo-1464454709131-ffd692591ee5?auto=format&fit=crop&w=800&q=80" alt="Fit Meyveli Kup Tatlı" loading="lazy" />
+            <img src="images/elmali-tarcinli.png" alt="Limonlu Cheesecake Tadında Yulaf Lapası" loading="lazy" />
+            <span class="thumb-badge">İlham · Limonlu</span>
+          </div>
+          <div class="card-head">
+            <div><h3>Limonlu Cheesecake Tadında Lapa</h3><span class="open-hint">Tarifi aç / kapat</span></div>
+            <span class="arrow">⌄</span>
+          </div>
+        </button>
+        <div class="recipe-details">
+          <p>Limon kabuğu ve suyuyla ferahlayan, yoğurt ve beyaz çikolatalı üst katmanlı tarif.</p>
+          <div class="subtitle">Malzemeler</div>
+          <ul>
+            <li>2 yk yulaf, 1 yk chia, yarım muz, 1 su bardağı süt, limon suyu ve kabuğu</li>
+            <li>Üzeri: yoğurt/labne ve eritilmiş beyaz çikolata</li>
+          </ul>
+          <div class="subtitle">Hazırlanışı</div>
+          <ol>
+            <li>Yulaf, chia, süt ve muzu pişirip ılıt; limonu ekle.</li>
+            <li>Üst katmanını yayarak servis et.</li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- 6 -->
+      <article class="recipe-card" data-category="overnight">
+        <button class="card-trigger" onclick="toggleRecipe(this)" type="button">
+          <div class="thumb-wrap">
+            <img src="images/kakaolu-kavanoz.png" alt="Kakaolu ve Muzlu Kavanoz" loading="lazy" />
+            <span class="thumb-badge">İlham · Kavanoz</span>
+          </div>
+          <div class="card-head">
+            <div><h3>Kakaolu &amp; Muzlu Kavanoz</h3><span class="open-hint">Tarifi aç / kapat</span></div>
+            <span class="arrow">⌄</span>
+          </div>
+        </button>
+        <div class="recipe-details">
+          <p>Yoğurt ve yulaf tabanının ara katta muz ve üstte çikolatalı sosla birleştiği kavanoz.</p>
+          <div class="subtitle">Malzemeler</div>
+          <ul>
+            <li>3 yk yoğurt/süt, 3–4 yk yulaf, kakao, yarım muz, eritilmiş çikolata</li>
+          </ul>
+          <div class="subtitle">Hazırlanışı</div>
+          <ol>
+            <li>Alt katmanı koy, muzu ekle, çikolatalı sosu döküp gece beklet.</li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- 7 -->
+      <article class="recipe-card" data-category="overnight">
+        <button class="card-trigger" onclick="toggleRecipe(this)" type="button">
+          <div class="thumb-wrap">
+            <img src="images/cevizli-muzlu.png" alt="Fıstık Ezmeli ve Muzlu Kavanoz" loading="lazy" />
+            <span class="thumb-badge">İlham · Taşımalık</span>
+          </div>
+          <div class="card-head">
+            <div><h3>Fıstık Ezmeli &amp; Muzlu Kavanoz</h3><span class="open-hint">Tarifi aç / kapat</span></div>
+            <span class="arrow">⌄</span>
+          </div>
+        </button>
+        <div class="recipe-details">
+          <p>Kakaolu yulaf tabanının ortasında fıstık ezmesi ve yoğurt dokunuşu bulunan taşınabilir kase.</p>
+          <div class="subtitle">Malzemeler</div>
+          <ul>
+            <li>1 küçük muz, 3 yk yulaf, 3 yk yoğurt, yarım çay bardağı süt, kakao</li>
+            <li>Orta: 2 yk yoğurt, 1 tk fıstık ezmesi</li>
+          </ul>
+          <div class="subtitle">Hazırlanışı</div>
+          <ol>
+            <li>Tabanı yerleştir, ortasına fıstık ezmeli yoğurt katmanı ekle.</li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- 8 -->
+      <article class="recipe-card" data-category="overnight">
+        <button class="card-trigger" onclick="toggleRecipe(this)" type="button">
+          <div class="thumb-wrap">
+            <img src="images/cilekli-yulaf.png" alt="Fit Meyveli Kup Tatlı" loading="lazy" />
             <span class="thumb-badge">Overnight · 170–190 kcal</span>
           </div>
           <div class="card-head">
-            <div>
-              <h3>Fit Meyveli Kup Tatlı</h3>
-              <span class="open-hint">Tarifi aç / kapat</span>
-            </div>
+            <div><h3>Fit Meyveli Kup Tatlı</h3><span class="open-hint">Tarifi aç / kapat</span></div>
             <span class="arrow">⌄</span>
           </div>
         </button>
@@ -464,224 +504,187 @@
           <p>Tatlı krizlerine şeker ilavesiz, katmanlı ve ferah kup çözümü.</p>
           <div class="subtitle">Malzemeler (2 Porsiyon)</div>
           <ul>
-            <li>1 su bardağı süt (az yağlı veya bitkisel)</li>
-            <li>2 yemek kaşığı yulaf ezmesi</li>
-            <li>1 tatlı kaşığı chia tohumu</li>
-            <li>1 tatlı kaşığı bal veya pekmez</li>
-            <li>1/2 su bardağı süzme yoğurt</li>
-            <li>5–6 adet çilek, 1/2 muz, yaban mersini</li>
-            <li>1 tatlı kaşığı şekersiz granola</li>
+            <li>1 su bardağı süt, 2 yk yulaf, 1 tk chia, 1 tk bal, süzme yoğurt, çilek, muz, granola</li>
           </ul>
           <div class="subtitle">Hazırlanışı</div>
           <ol>
-            <li>Süt, yulaf, chia ve balı karıştırıp buzdolabında en az 2 saat beklet.</li>
-            <li>Kup tabanına doğranmış çilekleri diz, üzerine yoğurdu ekle.</li>
-            <li>Yulaflı karışımı ekleyip muz, yaban mersini ve granola ile süsle.</li>
+            <li>Yulaf-chia karışımını beklet; meyve, yoğurt ve granola ile katmanla.</li>
           </ol>
         </div>
       </article>
 
-      <!-- 6. Kahve Molası Overnight Oats -->
+      <!-- 9 -->
       <article class="recipe-card" data-category="overnight">
         <button class="card-trigger" onclick="toggleRecipe(this)" type="button">
           <div class="thumb-wrap">
-            <img src="https://images.unsplash.com/photo-1511690656952-34342bb7c2f2?auto=format&fit=crop&w=800&q=80" alt="Kahve Molası Overnight Oats" loading="lazy" />
+            <img src="images/kakaolu-kavanoz.png" alt="Kahve Molası Mocha Yulaf" loading="lazy" />
             <span class="thumb-badge">Overnight · Kahveli</span>
           </div>
           <div class="card-head">
-            <div>
-              <h3>Kahve Molası (Mocha) Yulaf</h3>
-              <span class="open-hint">Tarifi aç / kapat</span>
-            </div>
+            <div><h3>Kahve Molası (Mocha) Yulaf</h3><span class="open-hint">Tarifi aç / kapat</span></div>
             <span class="arrow">⌄</span>
           </div>
         </button>
         <div class="recipe-details">
-          <p>Güne enerjik başlamak için kahve, kakao ve yulaf uyumunu kavanozda buluşturan tarif.</p>
+          <p>Süt, soğuk kahve, kakao ve chia ile gece boyunca kıvam alan kavanoz tarifi.</p>
           <div class="subtitle">Malzemeler</div>
           <ul>
-            <li>1/2 su bardağı yulaf ezmesi</li>
-            <li>Süt ve soğuk demlenmiş kahve (eşit oranlarda)</li>
-            <li>1 tatlı kaşığı chia tohumu</li>
-            <li>1 tatlı kaşığı kakao</li>
-            <li>1 tatlı kaşığı bal veya akçaağaç şurubu</li>
+            <li>1/2 su bardağı yulaf, süt + kahve, 1 tk chia, 1 tk kakao, bal</li>
           </ul>
           <div class="subtitle">Hazırlanışı</div>
           <ol>
-            <li>Tüm malzemeleri bir kavanozda iyice karıştır.</li>
-            <li>Kapağını kapatıp buzdolabında bir gece beklet.</li>
-            <li>Sabah üzerine kakao parçaları ekleyip tüket.</li>
+            <li>Karıştırıp buzdolabında bir gece beklet.</li>
           </ol>
         </div>
       </article>
 
-      <!-- 7. Muzlu Yulaf Topları -->
+      <!-- 10 -->
+      <article class="recipe-card" data-category="kendi">
+        <button class="card-trigger" onclick="toggleRecipe(this)" type="button">
+          <div class="thumb-wrap">
+            <img src="images/elmali-tarcinli.png" alt="Elmalı Tarçınlı Yulaf Lapası" loading="lazy" />
+            <span class="thumb-badge">Sıcak Kase · Tarçınlı</span>
+          </div>
+          <div class="card-head">
+            <div><h3>Elmalı Tarçınlı Yulaf Lapası</h3><span class="open-hint">Tarifi aç / kapat</span></div>
+            <span class="arrow">⌄</span>
+          </div>
+        </button>
+        <div class="recipe-details">
+          <p>Elma, tarçın ve cevizle hazırlanan sıcak ve doyurucu kase.</p>
+          <div class="subtitle">Malzemeler</div>
+          <ul>
+            <li>4 yk yulaf, 1 su bardağı süt, 1/2 elma, tarçın, ceviz</li>
+          </ul>
+          <div class="subtitle">Hazırlanışı</div>
+          <ol>
+            <li>Süt ve yulafı pişir, elma ve tarçın ekleyip servis et.</li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- 11 -->
       <article class="recipe-card" data-category="tatli">
         <button class="card-trigger" onclick="toggleRecipe(this)" type="button">
           <div class="thumb-wrap">
-            <img src="https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?auto=format&fit=crop&w=800&q=80" alt="Muzlu Yulaf Topları" loading="lazy" />
+            <img src="images/yulaf-toplari.jpg" alt="Muzlu Yulaf Topları" loading="lazy" />
             <span class="thumb-badge">Şekersiz · Atıştırmalık</span>
           </div>
           <div class="card-head">
-            <div>
-              <h3>Muzlu Yulaf Topları</h3>
-              <span class="open-hint">Tarifi aç / kapat</span>
-            </div>
+            <div><h3>Muzlu Yulaf Topları</h3><span class="open-hint">Tarifi aç / kapat</span></div>
             <span class="arrow">⌄</span>
           </div>
         </button>
         <div class="recipe-details">
-          <p>Kahve yanına veya çantaya atmalık, pişirme gerektirmeyen enerji topları.</p>
+          <p>Pişirme gerektirmeyen, muz ve fıstık ezmeli enerji topları.</p>
           <div class="subtitle">Malzemeler</div>
           <ul>
-            <li>1 adet olgun muz</li>
-            <li>1 su bardağı yulaf ezmesi</li>
-            <li>2 yemek kaşığı fıstık ezmesi</li>
-            <li>1 yemek kaşığı kakao</li>
-            <li>1 yemek kaşığı chia tohumu</li>
-            <li>1/4 su bardağı ceviz</li>
+            <li>1 olgun muz, 1 su bardağı yulaf, 2 yk fıstık ezmesi, 1 yk kakao, chia, ceviz</li>
           </ul>
           <div class="subtitle">Hazırlanışı</div>
           <ol>
-            <li>Muzu ezip tüm malzemeleri ekle ve yoğur.</li>
-            <li>Ceviz büyüklüğünde toplar yuvarla.</li>
-            <li>Buzdolabında 20–30 dakika dinlendirip servis et.</li>
+            <li>Yoğurup top şekli ver, 20–30 dakika soğut.</li>
           </ol>
-          <div class="tip">İpucu: Daha yoğun kıvam istersen biraz daha yulaf ekleyebilirsin.</div>
+          <div class="tip">İpucu: Daha yoğun kıvam için biraz daha yulaf ekleyebilirsin.</div>
         </div>
       </article>
 
-      <!-- 8. Hurmalı Kakaolu Brownie -->
+      <!-- 12 -->
       <article class="recipe-card" data-category="tatli">
         <button class="card-trigger" onclick="toggleRecipe(this)" type="button">
           <div class="thumb-wrap">
-            <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=80" alt="Hurmalı Kakaolu Brownie" loading="lazy" />
+            <img src="images/kakaolu-kavanoz.png" alt="Hurmalı Kakaolu Brownie" loading="lazy" />
             <span class="thumb-badge">Fırın · Şekersiz</span>
           </div>
           <div class="card-head">
-            <div>
-              <h3>Hurmalı Kakaolu Brownie</h3>
-              <span class="open-hint">Tarifi aç / kapat</span>
-            </div>
+            <div><h3>Hurmalı Kakaolu Brownie</h3><span class="open-hint">Tarifi aç / kapat</span></div>
             <span class="arrow">⌄</span>
           </div>
         </button>
         <div class="recipe-details">
-          <p>Doğal şekerini hurmadan alan, yumurtasız ve fıstık ezmeli fırın brownie.</p>
+          <p>Doğal şekerini hurmadan alan, yumurtasız fırın brownie.</p>
           <div class="subtitle">Malzemeler</div>
           <ul>
-            <li>1 su bardağı çekirdeksiz hurma</li>
-            <li>2 yemek kaşığı kakao</li>
-            <li>1/2 su bardağı yulaf unu</li>
-            <li>2 yemek kaşığı fıstık ezmesi</li>
-            <li>1/2 çay bardağı süt</li>
-            <li>1/2 çay kaşığı vanilya ve kabartma tozu</li>
-            <li>1/4 su bardağı ceviz</li>
+            <li>1 su bardağı hurma, 2 yk kakao, 1/2 su bardağı yulaf unu, fıstık ezmesi, süt, ceviz</li>
           </ul>
           <div class="subtitle">Hazırlanışı</div>
           <ol>
-            <li>Hurmaları sıcak suda 10 dakika bekletip ez.</li>
-            <li>Tüm malzemeleri karıştırıp küçük bir fırın kabına al.</li>
-            <li>180°C fırında 15–20 dakika pişir, soğuyunca dilimle.</li>
+            <li>Hurmaları yumuşatıp karıştır, 180°C'de 15–20 dakika pişir.</li>
           </ol>
         </div>
       </article>
 
-      <!-- 9. Avokadolu Çikolatalı Puding -->
+      <!-- 13 -->
       <article class="recipe-card" data-category="tatli">
         <button class="card-trigger" onclick="toggleRecipe(this)" type="button">
           <div class="thumb-wrap">
-            <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80" alt="Avokadolu Çikolatalı Puding" loading="lazy" />
+            <img src="images/kakaolu-kavanoz.png" alt="Avokadolu Çikolatalı Puding" loading="lazy" />
             <span class="thumb-badge">Soğuk · Şekersiz</span>
           </div>
           <div class="card-head">
-            <div>
-              <h3>Avokadolu Çikolatalı Puding</h3>
-              <span class="open-hint">Tarifi aç / kapat</span>
-            </div>
+            <div><h3>Avokadolu Çikolatalı Puding</h3><span class="open-hint">Tarifi aç / kapat</span></div>
             <span class="arrow">⌄</span>
           </div>
         </button>
         <div class="recipe-details">
-          <p>İpeksi dokusunu avokadodan alan, blenderdan 2 dakikada çıkan fit puding.</p>
+          <p>Avokado, kakao ve hurma püresiyle blenderdan çıkan fit puding.</p>
           <div class="subtitle">Malzemeler</div>
           <ul>
-            <li>1 adet olgun avokado</li>
-            <li>2 yemek kaşığı kakao</li>
-            <li>2 yemek kaşığı hurma püresi (veya hurma)</li>
-            <li>1/2 çay bardağı süt</li>
-            <li>1 çay kaşığı vanilya</li>
+            <li>1 avokado, 2 yk kakao, 2 yk hurma püresi, süt, vanilya</li>
           </ul>
           <div class="subtitle">Hazırlanışı</div>
           <ol>
-            <li>Tüm malzemeleri blenderdan pürüzsüz olana kadar geçir.</li>
-            <li>Kaselere alıp buzdolabında 1 saat dinlendir.</li>
-            <li>Üzerine fındık veya muz dilimleri ekleyip servis et.</li>
+            <li>Blenderdan geçirip 1 saat buzdolabında dinlendir.</li>
           </ol>
         </div>
       </article>
 
-      <!-- 10. Yulaf Menemen -->
+      <!-- 14 -->
       <article class="recipe-card" data-category="pratik">
         <button class="card-trigger" onclick="toggleRecipe(this)" type="button">
           <div class="thumb-wrap">
-            <img src="https://images.unsplash.com/photo-1572441713132-51c75654db73?auto=format&fit=crop&w=800&q=80" alt="Yulaf Menemen" loading="lazy" />
+            <img src="images/cevizli-muzlu.png" alt="Yulaf Menemen" loading="lazy" />
             <span class="thumb-badge">Tuzlu · Tavada</span>
           </div>
           <div class="card-head">
-            <div>
-              <h3>Yulaf Menemen</h3>
-              <span class="open-hint">Tarifi aç / kapat</span>
-            </div>
+            <div><h3>Yulaf Menemen</h3><span class="open-hint">Tarifi aç / kapat</span></div>
             <span class="arrow">⌄</span>
           </div>
         </button>
         <div class="recipe-details">
-          <p>Domates, biber, salça ve kaşar uyumuyla hazırlanan yumurtasız tuzlu yulaf tarifi.</p>
+          <p>Domates, biber, salça ve kaşar uyumuyla hazırlanan yumurtasız tuzlu yulaf.</p>
           <div class="subtitle">Malzemeler</div>
           <ul>
-            <li>3–4 yemek kaşığı yulaf</li>
-            <li>Domates ve biber</li>
-            <li>Salça ve rendelenmiş kaşar peyniri</li>
+            <li>3–4 yk yulaf, domates, biber, salça, kaşar peyniri</li>
           </ul>
           <div class="subtitle">Hazırlanışı</div>
           <ol>
-            <li>Doğranmış biberleri ve domatesi tavada sotele, salçayı ekleyip kavur.</li>
-            <li>Yulafı ve az sıcak su ekleyip yumuşayana kadar pişir.</li>
-            <li>Ocaktan almadan kaşar peynirini ekleyip erit.</li>
+            <li>Sebzeleri sotele, yulaf ve az suyla pişir; kaşarla bitir.</li>
           </ol>
         </div>
       </article>
 
-      <!-- 11. 10 Dakikalık Yoğurtlu Yulaf -->
+      <!-- 15 -->
       <article class="recipe-card" data-category="pratik">
         <button class="card-trigger" onclick="toggleRecipe(this)" type="button">
           <div class="thumb-wrap">
-            <img src="https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?auto=format&fit=crop&w=800&q=80" alt="10 Dakikalık Yoğurtlu Yulaf" loading="lazy" />
+            <img src="images/yaban-mersinli.png" alt="10 Dakikalık Yoğurtlu Yulaf" loading="lazy" />
             <span class="thumb-badge">10 Dakika · Pratik</span>
           </div>
           <div class="card-head">
-            <div>
-              <h3>10 Dakikalık Yoğurtlu Yulaf</h3>
-              <span class="open-hint">Tarifi aç / kapat</span>
-            </div>
+            <div><h3>10 Dakikalık Yoğurtlu Yulaf</h3><span class="open-hint">Tarifi aç / kapat</span></div>
             <span class="arrow">⌄</span>
           </div>
         </button>
         <div class="recipe-details">
-          <p>Bekletme veya pişirme gerektirmeyen, 10 dakikada kıvam alan hızlı kase.</p>
+          <p>Bekletme veya pişirme gerektirmeyen, 10 dakikada kıvam alan kase.</p>
           <div class="subtitle">Malzemeler</div>
           <ul>
-            <li>3–4 yemek kaşığı yulaf</li>
-            <li>2–3 yemek kaşığı yoğurt</li>
-            <li>Kıvam için çok az süt</li>
-            <li>Dilediğin mevsim meyveleri</li>
+            <li>3–4 yk yulaf, 2–3 yk yoğurt, az süt, meyveler</li>
           </ul>
           <div class="subtitle">Hazırlanışı</div>
           <ol>
-            <li>Yulafın üzerine yoğurt ve çok az süt ekleyip karıştır.</li>
-            <li>10 dakika buzdolabında dinlendir.</li>
-            <li>Meyvelerle süsleyip servis et.</li>
+            <li>Karıştırıp 10 dakika dinlendir ve meyvelerle servis et.</li>
           </ol>
         </div>
       </article>
