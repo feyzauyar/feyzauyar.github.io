@@ -1,33 +1,153 @@
 const RECIPES = [
   {
-    id: "brownie-yulaf",
+    id: "10dklik",
+    title: "10 Dakikalık Tarif",
+    category: "Pratik & Tuzlu",
+    tag: "Pratik · Hızlı",
+    time: "10 dk",
+    image: "10dklik.jpeg",
+    ingredients: ["Yulaf", "Süt veya su", "Dilediğin meyve/kuruyemiş"],
+    steps: ["Malzemeleri karıştırıp kısa sürede hazırla.", "Sıcak veya soğuk servis et."]
+  },
+  {
+    id: "avokadolu-puding",
+    title: "Avokadolu Puding",
+    category: "Overnight & Tatlı Kavanoz",
+    tag: "Kavanoz · Kremsi",
+    time: "5 dk",
+    image: "avakadolupuding.jpeg",
+    ingredients: ["Olgun avokado", "Kakao / yulaf", "Tatlandırıcı"],
+    steps: ["Pürüzsüz kıvam alana kadar ez.", "Soğutup kavanozda servis et."]
+  },
+  {
+    id: "brownie",
     title: "Brownie Tadında Yulaf",
     category: "Kendi Tariflerim",
     tag: "Kendi Tarifim · Sıcak",
     time: "5 dk",
-    image: "images/brownie-yulaf.jpg",
-    ingredients: ["4 yemek kaşığı yulaf", "1 tatlı kaşığı kakao", "120 ml süt", "Birkaç parça bitter çikolata"],
-    steps: ["Yulaf, kakao ve sütü küçük tencerede karıştır.", "Kısık ateşte kıvam alana kadar pişirip çikolata ile tamamla."]
+    image: "brownie.jpeg",
+    ingredients: ["Yulaf", "Kakao", "Süt veya su", "Bitter çikolata"],
+    steps: ["Yulaf, kakao ve sıvıyı karıştırıp kıvam alana kadar pişir.", "Çikolata ile tamamla."]
   },
   {
-    id: "orman-meyveli-kavanoz",
-    title: "Orman Meyveli Katmanlı Kavanoz",
+    id: "cevizli-muzlu",
+    title: "Cevizli Muzlu Yulaf",
+    category: "Kendi Tariflerim",
+    tag: "Kendi Tarifim · Sıcak",
+    time: "5 dk",
+    image: "cevizlimuzlu.jpeg",
+    ingredients: ["Yulaf", "Muz", "Ceviz", "Tarçın"],
+    steps: ["Yulafı pişir.", "Dilimlenmiş muz ve ceviz ekle."]
+  },
+  {
+    id: "cilekli-magnolia",
+    title: "Çilekli Magnolia",
     category: "Overnight & Tatlı Kavanoz",
-    tag: "Kendi Tarifim · Kavanoz",
-    time: "Gece boyu",
-    image: "images/orman-meyveli.jpg",
-    ingredients: ["5 yemek kaşığı yulaf", "3 yemek kaşığı yoğurt", "Orman meyveleri", "1 tatlı kaşığı bal"],
-    steps: ["Kavanoza sırayla yulaf karışımı, yoğurt ve meyveleri katmanla.", "Buzdolabında en az 4 saat beklet."]
+    tag: "Tatlı · Kavanoz",
+    time: "10 dk",
+    image: "cileklimagnolia.jpeg",
+    ingredients: ["Yulaf / bisküvi tabanı", "Muhallebi/yoğurt katmanı", "Çilek"],
+    steps: ["Katmanları kavanoza sırayla yerleştir.", "Soğuttuktan sonra servis et."]
   },
   {
-    id: "kaynar-sulu-muzlu-yulaf",
-    title: "Kaynar Sulu Muzlu Yulaf",
+    id: "dtop",
+    title: "D-Top Tarif",
+    category: "Tatlı & Toplar",
+    tag: "Enerji Topu",
+    time: "10 dk",
+    image: "dtop.JPEG",
+    ingredients: ["Yulaf", "Hurma veya bal", "Kuruyemiş"],
+    steps: ["Karışımı yoğurup top şekli ver.", "Buzdolabında dinlendir."]
+  },
+  {
+    id: "elma-tarcin",
+    title: "Elmalı Tarçınlı Yulaf",
+    category: "Kendi Tariflerim",
+    tag: "Kendi Tarifim · Sıcak",
+    time: "6 dk",
+    image: "elmalivetarcin.jpeg",
+    ingredients: ["Yulaf", "Rende elma", "Tarçın", "Süt veya su"],
+    steps: ["Elma ve tarçını yulafla birlikte pişir.", "Sıcak servis et."]
+  },
+  {
+    id: "fistik-ezmeli-muzlu",
+    title: "Fıstık Ezmeli Muzlu Yulaf",
+    category: "Kendi Tariflerim",
+    tag: "Kendi Tarifim · Kase",
+    time: "5 dk",
+    image: "fistikezmelimuzlu.jpeg",
+    ingredients: ["Yulaf", "Fıstık ezmesi", "Muz"],
+    steps: ["Yulafı hazırla.", "Üzerine fıstık ezmesi ve muz ekle."]
+  },
+  {
+    id: "hurmali-brownie",
+    title: "Hurmalı Brownie",
+    category: "Tatlı & Toplar",
+    tag: "Tatlı · Hurmalı",
+    time: "10 dk",
+    image: "hurmalibrownie.jpeg",
+    ingredients: ["Hurma", "Kakao", "Yulaf"],
+    steps: ["Malzemeleri karıştırıp şekillendir.", "Dinlendirip dilimle."]
+  },
+  {
+    id: "menemen",
+    title: "Menemen & Pratik",
     category: "Pratik & Tuzlu",
-    tag: "Kendi Tarifim · Kaynar Su",
-    time: "4 dk",
-    image: "images/muzlu-yulaf.jpg",
-    ingredients: ["4 yemek kaşığı yulaf", "Üzerini geçecek kadar kaynar su", "Yarım muz", "Bir tutam tarçın"],
-    steps: ["Yulafı kaseye al, kaynar su ekleyip kapağını kapat.", "3–4 dakika sonra muz ve tarçınla servis et."]
+    tag: "Tuzlu · Pratik",
+    time: "10 dk",
+    image: "menemen.jpeg",
+    ingredients: ["Domates", "Biber", "Baharat", "İsteğe bağlı ekler"],
+    steps: ["Sebzeleri soteliyip kıvam alana kadar pişir.", "Sıcak servis et."]
+  },
+  {
+    id: "muzlu-balli",
+    title: "Muzlu Ballı Yulaf",
+    category: "Kendi Tariflerim",
+    tag: "Kendi Tarifim · Kase",
+    time: "5 dk",
+    image: "muzluballi.jpeg",
+    ingredients: ["Yulaf", "Muz", "Bal"],
+    steps: ["Yulafı hazırla.", "Muz ve bal ile tatlandır."]
+  },
+  {
+    id: "muzlu-top",
+    title: "Muzlu Top",
+    category: "Tatlı & Toplar",
+    tag: "Tatlı · Top",
+    time: "10 dk",
+    image: "muzlutop.JPEG",
+    ingredients: ["Muz", "Yulaf", "Kakao veya hindistan cevizi"],
+    steps: ["Karışımı birleştirip top haline getir.", "Soğutarak servis et."]
+  },
+  {
+    id: "orman-meyveli",
+    title: "Orman Meyveli Kavanoz",
+    category: "Overnight & Tatlı Kavanoz",
+    tag: "Kavanoz · Meyveli",
+    time: "Gece boyu",
+    image: "ormanmeyveli.jpeg",
+    ingredients: ["Yulaf", "Yoğurt veya süt", "Orman meyveleri"],
+    steps: ["Kavanoza katmanla.", "Buzdolabında beklet."]
+  },
+  {
+    id: "orman-meyvesi-muz",
+    title: "Orman Meyvesi & Muz",
+    category: "Overnight & Tatlı Kavanoz",
+    tag: "Kavanoz · Meyveli",
+    time: "Gece boyu",
+    image: "ormanmeyvesimuz.jpg",
+    ingredients: ["Yulaf", "Orman meyveleri", "Muz"],
+    steps: ["Malzemeleri kavanozda buluştur.", "Soğuk servis et."]
+  },
+  {
+    id: "tiramisu",
+    title: "Tiramisu Yulaf",
+    category: "Overnight & Tatlı Kavanoz",
+    tag: "Tatlı · Kahveli",
+    time: "Gece boyu",
+    image: "tiramisu.jpeg",
+    ingredients: ["Yulaf", "Kahve/kakao", "Kremamsı katman"],
+    steps: ["Katmanları kavanoza al.", "Dinlendirip kakao serpip sun."]
   }
 ];
 
