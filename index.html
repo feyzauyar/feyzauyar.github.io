@@ -67,7 +67,7 @@
   <header>
     <div class="nav-wrap">
       <a class="brand" href="#">Yulaf <span>&amp;</span> Granola Defteri</a>
-      <button class="tab-btn" id="themeBtn" type="button" onclick="cycleTheme()">Tema: Tok Pembe</button>
+      <button class="tab-btn" id="themeBtn" type="button" onclick="cycleTheme()">Tema: Açık</button>
     </div>
   </header>
   <main>
@@ -83,7 +83,7 @@
       <button class="tab-btn" onclick="filterRecipes('pratik', this)" type="button">Pratik &amp; Tuzlu</button>
     </div>
     <div class="grid" id="recipeGrid">
-            <article class="recipe-card" data-category="kendi">
+      <article class="recipe-card" data-category="kendi">
         <button class="card-trigger" onclick="toggleRecipe(this)" type="button">
           <div class="thumb-wrap"><img src="brownie.jpeg" alt="Brownie Tadında Yulaf" loading="lazy" /></div>
           <div class="card-head"><div><span class="card-badge">Kendi Tarifim · Sıcak</span><h3>Brownie Tadında Yulaf</h3><span class="open-hint">Detaylı tarifi aç / kapat</span></div><span class="arrow">⌄</span></div>
@@ -187,7 +187,7 @@
           <div class="tip-box"><strong>İpucu:</strong> Elmayı az su ve tarçınla tavada 3 dakika çevirebilirsin.</div>
         </div>
       </article>
-            <article class="recipe-card" data-category="overnight">
+      <article class="recipe-card" data-category="overnight">
         <button class="card-trigger" onclick="toggleRecipe(this)" type="button">
           <div class="thumb-wrap"><img src="fistikezmelimuzlu.jpeg" alt="Fıstık Ezmeli Muzlu Kavanoz" loading="lazy" /></div>
           <div class="card-head"><div><span class="card-badge">Overnight · Fıstıklı</span><h3>Fıstık Ezmeli Muzlu Kavanoz</h3><span class="open-hint">Detaylı tarifi aç / kapat</span></div><span class="arrow">⌄</span></div>
@@ -282,7 +282,11 @@
   </main>
   <footer>Yulaf &amp; Granola Defteri</footer>
   <script>
-    var THEMES = [{ cls: "", label: "Tema: Tok Pembe" }, { cls: "theme-gotik", label: "Tema: Gotik" }, { cls: "theme-soft", label: "Tema: Soft" }];
+    var THEMES = [
+      { cls: "", label: "Tema: Açık" },
+      { cls: "theme-gotik", label: "Tema: Koyu" },
+      { cls: "theme-soft", label: "Tema: Soft" }
+    ];
     var themeIndex = 0;
     function toggleRecipe(btn) {
       var card = btn.closest(".recipe-card"); card.classList.toggle("open");
