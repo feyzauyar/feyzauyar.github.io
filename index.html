@@ -6,15 +6,27 @@
   <title>Yulaf &amp; Granola Defteri</title>
   <style>
     :root {
-      --bg: #fdf2f4;
+      --bg: #fcf6f7;
       --surface: #ffffff;
-      --text: #3d2c2e;
-      --muted: #7a6065;
-      --accent: #d97a90;
-      --accent-dark: #b85c72;
-      --kakao: #5c3a3e;
-      --soft: #fff7f8;
-      --border: #f0d7dc;
+      --text: #3a272b;
+      --muted: #785d63;
+      --accent: #c46d82;
+      --accent-dark: #9e5063;
+      --kakao: #523338;
+      --soft: #fff9fa;
+      --border: #efdbe0;
+    }
+
+    body.tok-pembe {
+      --bg: #f4e2e7;
+      --surface: #fff9fb;
+      --text: #3d2129;
+      --muted: #734754;
+      --accent: #9c4a62;
+      --accent-dark: #7d364b;
+      --kakao: #471e2b;
+      --soft: #faedf1;
+      --border: #dfb9c4;
     }
 
     * { box-sizing: border-box; }
@@ -31,6 +43,7 @@
       background-size: auto, auto, 180px 180px;
       color: var(--text);
       line-height: 1.65;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     header {
@@ -140,6 +153,7 @@
   <header>
     <div class="nav-wrap">
       <a class="brand" href="#">Yulaf <span>&amp;</span> Granola Defteri</a>
+      <button class="tab-btn" id="themeBtn" type="button" onclick="toggleTheme()">Tok Pembe</button>
     </div>
   </header>
 
@@ -415,6 +429,11 @@
       document.querySelectorAll(".recipe-card").forEach(function (c) {
         c.classList.toggle("hidden", category !== "all" && c.getAttribute("data-category") !== category);
       });
+    }
+    function toggleTheme() {
+      var isTok = document.body.classList.toggle("tok-pembe");
+      var btn = document.getElementById("themeBtn");
+      if (btn) btn.textContent = isTok ? "Soft" : "Tok Pembe";
     }
   </script>
 </body>
